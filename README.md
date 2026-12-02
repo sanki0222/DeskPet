@@ -1,2 +1,2 @@
 # DeskPet
-A glitch version DeskPet generator :)
+A funny glitch version DeskPet generator :)
