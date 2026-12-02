@@ -4,8 +4,8 @@ Turn any image into a funny interactive desktop pet :)
 
 A glitch desktop creature through real-time image deformation and mouse-driven interaction. Fully offline. No internet connection required.
 
-[![Download macOS](https://img.shields.io/badge/Download-macOS-black?style=for-the-badge&logo=apple&logoColor=white)](../../releases/download/v1.0.0/DeskPet-Glitch-v1.0.0-macOS-x64.zip)
-[![Download Windows](https://img.shields.io/badge/Download-Windows-black?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4%3D)](../../releases/download/v1.1.0/DeskPet-Glitch-v1.1.0_win-Windows-x64.zip)
+[![Download macOS](https://img.shields.io/badge/Download-macOS-black?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/sanki0222/DeskPet/releases/download/v1.0.0/DeskPet-Glitch-v1.0.0-macOS-x64.zip)
+[![Download Windows](https://img.shields.io/badge/Download-Windows-black?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoMTF2MTFIMHpNMTMgMGgxMXYxMUgxM3pNMCAxM2gxMXYxMUgwek0xMyAxM2gxMXYxMUgxM3oiLz48L3N2Zz4%3D)](https://github.com/sanki0222/DeskPet/releases/download/v1.0.0_win/DeskPet-Glitch-v1.1.0-Windows-x64.zip)
 
 <p align="center">
   <img src="./Demonstration.gif" width="48%">
