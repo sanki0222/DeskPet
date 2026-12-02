@@ -4,6 +4,8 @@ Turn any image into a funny interactive desktop pet :)
 
 A glitch desktop creature through real-time image deformation and mouse-driven interaction. Fully offline. No internet connection required.
 
+[![Download for macOS](https://img.shields.io/badge/Download-macOS-black?style=for-the-badge&logo=apple)](../../releases/download/v1.0.0/DeskPet-Glitch-v1.0.0-macOS-x64.zip)
+
 <p align="center">
   <img src="./Demonstration.gif" width="48%">
   <img src="./Demonstration%202.gif" width="48%">
