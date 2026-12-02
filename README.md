@@ -5,8 +5,8 @@ Turn any image into a funny interactive desktop pet :)
 A glitch desktop creature through real-time image deformation and mouse-driven interaction. Fully offline. No internet connection required.
 
 <p align="center">
-  <img src="demo/demonstration-1.gif" width="45%">
-  <img src="demo/demonstration-2.gif" width="45%">
+  <img src="./Demonstration.gif" width="48%">
+  <img src="./Demonstration%202.gif" width="48%">
 </p>
 
 ## Interactions
