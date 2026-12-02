@@ -6,6 +6,8 @@ An glitch desktop creature through real-time image deformation and mouse-driven 
 
 <img width="400" height="371" alt="Demonstration" src="https://github.com/user-attachments/assets/fe4baf5f-a26d-4623-9e7e-c3c6481e8f65" />
 
+<img width="400" height="460" alt="Demonstration 2" src="https://github.com/user-attachments/assets/ef483417-a824-4cad-beef-5a8919020215" />
+
 ## Interactions
 
 - Idle: irregular twitching and occasional sudden deformation.
