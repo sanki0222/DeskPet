@@ -2,11 +2,12 @@
 
 Turn any image into a funny interactive desktop pet :)
 
-An glitch desktop creature through real-time image deformation and mouse-driven interaction. Fully offline, with no internet.
+A glitch desktop creature through real-time image deformation and mouse-driven interaction. Fully offline. No internet connection required.
 
-<img width="400" height="371" alt="Demonstration" src="https://github.com/user-attachments/assets/fe4baf5f-a26d-4623-9e7e-c3c6481e8f65" />
-
-<img width="400" height="460" alt="Demonstration 2" src="https://github.com/user-attachments/assets/ef483417-a824-4cad-beef-5a8919020215" />
+<p align="center">
+  <img src="demo/demonstration-1.gif" width="45%">
+  <img src="demo/demonstration-2.gif" width="45%">
+</p>
 
 ## Interactions
 
@@ -21,7 +22,7 @@ Import a transparent PNG for best results. (The auto AI background remove versio
 
 ## Run from source
 
-The original prototype was tested on Intel macOS Catalina 10.15.7. This release preparation has not yet been tested on macOS. Apple Silicon and other platforms are unverified. (Sorryyyy for my oldddd system version)
+The original prototype was tested on Intel macOS Catalina 10.15.7. Apple Silicon and other platforms are unverified. (Sorryyyy for my oldddd system version)
 
 ```sh
 python3 -m venv .venv
