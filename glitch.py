@@ -1,21 +1,33 @@
 import sys, math, random, time, json, ctypes, os, uuid
 from pathlib import Path
 from PyQt5.QtCore import Qt, QTimer, QRectF, QPointF, QPoint
-from PyQt5.QtGui import QPainter, QPixmap, QColor, QImageReader, QCursor, QTransform, QPainterPath, QPolygonF
+from PyQt5.QtGui import QPainter, QPixmap, QColor, QImageReader, QCursor, QTransform, QPainterPath, QPolygonF, QIcon
 from PyQt5.QtWidgets import (QApplication, QWidget, QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QSlider, QFileDialog, QMenu, QComboBox, QCheckBox, QProgressBar, QMessageBox)
 
-ROOT=Path.home()/'Library'/'Application Support'/'DeskPetGlitch'
+if sys.platform == 'win32':
+    ROOT=Path(os.environ.get('LOCALAPPDATA') or (Path.home()/'AppData'/'Local'))/'DeskPetGlitch'
+else:
+    ROOT=Path.home()/'Library'/'Application Support'/'DeskPetGlitch'
 LIB=ROOT/'characters'; LIB.mkdir(parents=True, exist_ok=True)
 CONF=ROOT/'settings.json'
 DEFAULT=dict(profile='',size=180,head=36,strength=65,sleep=30,language='zh',top=True,x=None,y=None)
 try: cfg={**DEFAULT,**json.loads(CONF.read_text())}
 except Exception: cfg=DEFAULT.copy()
-try:
-    cg=ctypes.CDLL('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics')
-    cg.CGEventSourceButtonState.argtypes=[ctypes.c_int32,ctypes.c_uint32]
-    cg.CGEventSourceButtonState.restype=ctypes.c_bool
-    def button_down(): return bool(cg.CGEventSourceButtonState(0,0)) or bool(QApplication.mouseButtons() & Qt.LeftButton)
-except OSError:
+if sys.platform == 'win32':
+    user32=ctypes.WinDLL('user32', use_last_error=True)
+    user32.GetAsyncKeyState.argtypes=[ctypes.c_int]
+    user32.GetAsyncKeyState.restype=ctypes.c_short
+    def button_down():
+        return bool(user32.GetAsyncKeyState(0x01) & 0x8000)
+elif sys.platform == 'darwin':
+    try:
+        cg=ctypes.CDLL('/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics')
+        cg.CGEventSourceButtonState.argtypes=[ctypes.c_int32,ctypes.c_uint32]
+        cg.CGEventSourceButtonState.restype=ctypes.c_bool
+        def button_down(): return bool(cg.CGEventSourceButtonState(0,0)) or bool(QApplication.mouseButtons() & Qt.LeftButton)
+    except OSError:
+        def button_down(): return bool(QApplication.mouseButtons() & Qt.LeftButton)
+else:
     def button_down(): return bool(QApplication.mouseButtons() & Qt.LeftButton)
 
 def clamp(x,a,b): return max(a,min(b,x))
@@ -86,7 +98,7 @@ class Pet(QWidget):
         r=self.global_rect(); return point(r.center().x(),r.top()+r.height()*self.split()/2)
     def extend(self):
         if self.pix.isNull(): return
-        self.headpos=self.anchor(); self.velocity=QPointF(); self.extended=True; self.returning=False; self.overlay=Overlay(self); self.update_overlay(); self.overlay.show(); self.update()
+        self.was_down=button_down(); self.headpos=self.anchor(); self.velocity=QPointF(); self.extended=True; self.returning=False; self.overlay=Overlay(self); self.update_overlay(); self.overlay.show(); self.update()
     def update_overlay(self):
         if not self.overlay: return
         r=self.global_rect(); h=r.height()*self.split(); w=r.width(); bounds=r.united(QRectF(self.headpos.x()-w/2,self.headpos.y()-h/2,w,h)).adjusted(-20,-20,20,20)
@@ -231,6 +243,9 @@ class Settings(QDialog):
     def top(self,v): self.pet.c['top']=v; self.pet.apply(); self.pet.save()
 
 if __name__=='__main__':
-    app=QApplication(sys.argv); app.setApplicationName('DeskPet Glitch'); app.setQuitOnLastWindowClosed(False); pet=Pet(); pet.show(); pet.raise_()
+    app=QApplication(sys.argv); app.setApplicationName('DeskPet Glitch'); app.setQuitOnLastWindowClosed(False);
+    icon=Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent))/'assets'/'AppIcon.ico'
+    if icon.is_file(): app.setWindowIcon(QIcon(str(icon)))
+    pet=Pet(); pet.show(); pet.raise_()
     if pet.pix.isNull(): QTimer.singleShot(150,pet.open_settings)
     sys.exit(app.exec_())
